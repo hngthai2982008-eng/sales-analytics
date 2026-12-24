@@ -1,0 +1,39 @@
+[project]
+name = "sales-analytics"
+version = "0.1.0"
+description = "Returns and product-mix analysis of two years of UK giftware sales, from raw workbook to a reconciled star schema and dashboard."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "duckdb==2.0.1",
+  "fastexcel==0.22.0",
+  "pyarrow==27.0.0",
+]
+
+[project.scripts]
+sales-analytics = "sales_analytics.cli:main"
+
+[dependency-groups]
+dev = [
+  "axe-playwright-python==0.1.10",
+  "openpyxl==3.1.5",
+  "playwright==1.66.1",
+  "pytest==9.2.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sales_analytics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# A temp folder of our own: the shared one can belong to another account on the same machine.
+addopts = "-ra --strict-markers --basetemp=.pytest_tmp -m 'not full_data'"
+filterwarnings = ["error"]
+markers = [
+  "full_data: needs the output of `sales-analytics build`, left out unless asked for",
+  "browser: needs Google Chrome",
+]

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>What the return rate hides · Online Retail II</title>
+<meta name="description" content="Cancellations, returns and product mix at a UK online gift retailer, December 2009 to December 2011.">
+<link rel="icon" href="data:,">
+<style>{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#figures">Skip to the figures</a>
+<header>
+  <p class="where">UK online gift retailer, December 2009 to 9 December 2011</p>
+  <h1>What the return rate hides</h1>
+  <p class="lede">{{summary}}</p>
+</header>
+
+<main>
+<form id="filters" aria-label="Filters for every figure on this page">
+  <label>From <select id="from"></select></label>
+  <label>To <select id="to"></select></label>
+  <label>Market <select id="market"></select></label>
+  <fieldset>
+    <legend>Invoice corrections</legend>
+    <label><input type="radio" name="corrections" value="include" checked> Included</label>
+    <label><input type="radio" name="corrections" value="apart"> Set aside</label>
+  </fieldset>
+  <button type="reset">Reset</button>
+</form>
+
+<section id="figures" tabindex="-1" aria-labelledby="figures-title">
+  <h2 id="figures-title" class="quiet">Selected sales</h2>
+  <p id="scope" role="status"></p>
+  <dl class="tiles">
+    <div><dt>Net product sales</dt><dd><output id="net"></output></dd><dd class="note" id="net-note"></dd></div>
+    <div><dt>Cancelled or returned</dt><dd><output id="credit"></output></dd><dd class="note" id="credit-note"></dd></div>
+    <div><dt>Share of gross sales</dt><dd><output id="rate"></output></dd><dd class="note" id="rate-note"></dd></div>
+    <div><dt>Orders</dt><dd><output id="orders"></output></dd><dd class="note" id="orders-note"></dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="months-title">
+  <h2 id="months-title">Month by month</h2>
+  <p>{{peaks}}</p>
+  <ul class="legend">
+    <li><span class="key net"></span>Net product sales</li>
+    <li><span class="key other"></span>Cancelled or returned</li>
+    <li><span class="key corrected"></span>Invoice corrections</li>
+  </ul>
+  <div class="chart" id="months-chart" tabindex="0" role="group" aria-label="Net sales and credits by month. Use the left and right arrow keys to read each month."></div>
+  <p class="partial" id="partial" hidden></p>
+  <details><summary>Show the months as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Sales and credits by month"><table id="months-table"></table></div></details>
+</section>
+
+<section aria-labelledby="hold-title">
+  <h2 id="hold-title">Would a second look at large order lines help?</h2>
+  <p>Each dot is one order line of £500 or more. Move the threshold to see how many lines somebody would have had to confirm, and how much of the value reversed within 24 hours they hold. The ledger cannot show whether a second look would have stopped these orders.</p>
+  <div class="hold">
+    <div>
+      <ul class="legend">
+        <li><span class="dot corrected"></span>Reversed within 24 hours</li>
+        <li><span class="dot plain"></span>Not reversed within 24 hours</li>
+      </ul>
+      <div class="chart" id="hold-chart"></div>
+    </div>
+    <div class="control">
+      <label for="threshold">Confirm order lines from <output id="threshold-value" for="threshold"></output></label>
+      <input type="range" id="threshold" min="0" step="1">
+      <dl>
+        <div><dt>Lines to confirm</dt><dd><output id="held"></output></dd></div>
+        <div><dt>Of these, reversed within 24 hours</dt><dd><output id="held-reversed"></output></dd></div>
+        <div><dt>Share of all value reversed within 24 hours</dt><dd><output id="held-reversed-share"></output></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Largest order lines at or above the threshold"><table id="hold-table"></table></div>
+  <p class="note" id="hold-more"></p>
+</section>
+
+<section aria-labelledby="timing-title">
+  <h2 id="timing-title">How soon the credit follows the sale</h2>
+  <p>Invoice corrections are shown here in both settings. The last two groups have no open sale with the same price and units to compare with.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Credits by time since the sale"><table id="timing-table" class="bars"></table></div>
+</section>
+
+<section aria-labelledby="styles-title">
+  <h2 id="styles-title">Which styles keep being credited</h2>
+  <p>These styles stand out over the whole period. The filters change their amounts, not the list. “Late burst” means at least 20 credit lines, 60% of them within two months, after at least 95% of the sale lines.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Styles with a credit pattern"><table id="styles-table"></table></div>
+  <button type="button" id="more-styles" aria-expanded="false" aria-controls="styles-table"></button>
+</section>
+
+<section aria-labelledby="advice-title">
+  <h2 id="advice-title">What this suggests</h2>
+  <p>These points use the whole period and all markets, whatever the filters show.</p>
+  <ol class="advice">{{advice}}</ol>
+</section>
+
+<section class="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">What the words mean</h2>
+  <dl>
+    <dt>Gross product sales</dt><dd>Invoiced product lines at the price charged. Postage, fees, discounts, manual entries and samples are left out.</dd>
+    <dt>Cancelled or returned</dt><dd>Lines on invoices that start with C. The source gives no reason, so a cancelled order and a returned parcel look the same. {{manual}}</dd>
+    <dt>Invoice correction</dt><dd>A sale line reversed in full within 24 hours, or a credit followed within 24 hours by a new invoice to the same customer for the same product and units. Setting them aside removes the sale and its credit together, so net sales over the whole period stay the same. A single month can move when the correction came later. The ledger does not say why an invoice changed, so the corrections are inferred from customer, product, price, units and time.</dd>
+    <dt>Style</dt><dd>All stock codes with the same five digits, such as the colours, sizes or designs of one item.</dd>
+    <dt>Persistent</dt><dd>At least 30 credit lines in six different months, 20 credited customers and £5,000 of sales, with clearly more than twice the average number of credit lines per sale line. By value, some of these styles are near or below the average rate.</dd>
+  </dl>
+  <p>Data: {{citation}} Aggregated here under {{licence}}. <a href="{{page}}">Dataset page at UCI</a>.</p>
+  <p>This is a static HTML page built from SQL. It works offline and sends nothing anywhere.</p>
+</section>
+</main>
+<script type="application/json" id="data">{{data}}</script>
+<script>{{js}}</script>
+</body>
+</html>
