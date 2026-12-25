@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# GitHub language bar: the dashboard file is built by the pipeline, the SQL is the model.
+dashboard/index.html linguist-generated=true
+*.sql linguist-detectable=true
